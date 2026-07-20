@@ -1,0 +1,16 @@
+<form #simpleForm="ngForm" (ngSubmit)="onSubmit(simpleForm)">
+    <label>Email:</label>  <input type="text" name="email" #email="ngModel" ngModel required email placeholder="Enter your email">
+    @if(email.invalid && email.touched){
+        @if(email.errors?.['required']){ <small>Email is Required</small> }
+        @if(email.errors?.['email']){ <small>Invalid Email Format</small> }
+    }
+    
+    <br>
+    <label>Password:</label> <input type="password" minlength="6" name="password" #password="ngModel" ngModel required>
+    @if(password.invalid && password.touched){
+        @if(password.errors?.['required']){ <small>password is required</small> }
+        @if(password.errors?.['minlength']){ <small>Minimum 6 characters</small> }
+    }
+    <br>
+    <button type="submit" [disabled]="simpleForm.invalid">Submit</button>
+</form>
