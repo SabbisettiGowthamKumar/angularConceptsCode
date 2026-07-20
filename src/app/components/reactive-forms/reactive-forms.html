@@ -1,0 +1,26 @@
+<form [formGroup]="simpleForm" (ngSubmit)="onSubmit()">
+    <label>Email:</label> <input type="text" formControlName="email">
+    @if(simpleForm.get('email')?.invalid && simpleForm.get('email')?.touched){
+        @if(simpleForm.get('email')?.hasError('required')) { <small>Email Required</small> }
+        @if(simpleForm.get('email')?.hasError('email')) { <small>Invalid Email Format</small> }
+    }
+    <br>
+    <label>Password</label> <input type="text" formControlName="password">
+    @if(simpleForm.get('password')?.invalid && simpleForm.get('password')?.touched){
+        @if(simpleForm.get('password')?.hasError('required')){ <small>Password required</small> }
+        @if(simpleForm.get('password')?.hasError('minlength')){ <small>password length must of atleast 6</small> }
+        @if(simpleForm.get('password')?.hasError('pattern')) { <small>password must have 1 small 1 big 1 special 1 number char</small> }
+    }
+
+    <br>
+    
+    <div formArrayName="phones">
+      <label>Phones:</label>
+      @for(phone of phones.controls; track $index; let i = $index){
+        <input type="text" [formControlName]="i"><button (click)="removePhone(i)">-</button>
+        <br>
+      }
+      <button (click)="addPhone()">+</button>
+    </div>
+    <button type="submit" [disabled]="simpleForm.invalid">Submit</button>
+</form>
