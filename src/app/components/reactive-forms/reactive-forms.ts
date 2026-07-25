@@ -1,4 +1,16 @@
-import { Component, EventEmitter, inject, Input, Output, output } from '@angular/core';
+import {
+  AfterContentChecked,
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+  output,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -7,11 +19,13 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
   templateUrl: './reactive-forms.html',
   styleUrl: './reactive-forms.scss',
 })
-export class ReactiveForms {
+export class ReactiveForms implements AfterViewInit, AfterContentChecked {
   public simpleForm: FormGroup;
   public fb: FormBuilder = inject(FormBuilder);
   @Input() fromParent: string = '';
   @Output() sendMesg = new EventEmitter<string>();
+  @ViewChild('email') email!: ElementRef;
+  @ViewChildren('phone') phonesElements!: ElementRef;
 
   constructor() {
     this.simpleForm = this.fb.group({
@@ -30,6 +44,21 @@ export class ReactiveForms {
     });
 
     this.setDefaultValues();
+  }
+
+  ngAfterViewInit(): void {
+    console.log('emailElement: ', this.email, '\n', 'phonesElements: ', this.phonesElements);
+  }
+
+  ngAfterContentChecked(): void {
+    console.log(
+      'AfterContentChecked-----',
+      'emailElement: ',
+      this.email,
+      '\n',
+      'phonesElements: ',
+      this.phonesElements,
+    );
   }
 
   public get phones(): FormArray {

@@ -1,5 +1,5 @@
 <form [formGroup]="simpleForm" (ngSubmit)="onSubmit()">
-    <label>Email:</label> <input type="text" formControlName="email">
+    <label>Email:</label> <input #email type="text" formControlName="email">
     @if(simpleForm.get('email')?.invalid && simpleForm.get('email')?.touched){
         @if(simpleForm.get('email')?.hasError('required')) { <small>Email Required</small> }
         @if(simpleForm.get('email')?.hasError('email')) { <small>Invalid Email Format</small> }
@@ -17,7 +17,7 @@
     <div formArrayName="phones">
       <label>Phones:</label>
       @for(phone of phones.controls; track $index; let i = $index){
-        <input type="text" [formControlName]="i"><button (click)="removePhone(i)">-</button>
+        <input #phone type="text" [formControlName]="i"><button (click)="removePhone(i)">-</button>
         <br>
       }
       <button (click)="addPhone()" (click)="sendmesg()">+</button>
