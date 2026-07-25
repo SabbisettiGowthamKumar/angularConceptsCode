@@ -1,6 +1,6 @@
 <app-template-driven-form></app-template-driven-form>
 <div [style.margin.px]="20"></div>
-<app-reactive-forms></app-reactive-forms>
+<app-reactive-forms [fromParent]="ParentMesg" (sendMesg)="fromChild($event)"></app-reactive-forms>
 
 <!-- Attribute directives -->
  <div [ngStyle]="{'border':'1px solid black', 'width':'200px','height':'200px'}" [ngClass]="{'gap':true}"></div>

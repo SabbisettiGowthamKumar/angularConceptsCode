@@ -20,7 +20,9 @@
         <input type="text" [formControlName]="i"><button (click)="removePhone(i)">-</button>
         <br>
       }
-      <button (click)="addPhone()">+</button>
+      <button (click)="addPhone()" (click)="sendmesg()">+</button>
     </div>
     <button type="submit" [disabled]="simpleForm.invalid">Submit</button>
 </form>
+
+<div>{{fromParent}}</div>

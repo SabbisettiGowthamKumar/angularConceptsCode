@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -10,6 +10,8 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
 export class ReactiveForms {
   public simpleForm: FormGroup;
   public fb: FormBuilder = inject(FormBuilder);
+  @Input() fromParent: string = '';
+  @Output() sendMesg = new EventEmitter<string>();
 
   constructor() {
     this.simpleForm = this.fb.group({
@@ -50,5 +52,9 @@ export class ReactiveForms {
     this.simpleForm.get('email')?.setValue('sample@gmail.com');
     this.simpleForm.patchValue({ password: 'bh@V1vjj@' });
     //this.simpleForm.disable();
+  }
+
+  public sendmesg() {
+    this.sendMesg.emit('button clicked in child');
   }
 }

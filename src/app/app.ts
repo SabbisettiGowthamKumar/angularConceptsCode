@@ -12,4 +12,9 @@ import { CommonModule } from '@angular/common';
 })
 export class App {
   protected readonly title = signal('angularConceptsCode');
+  public ParentMesg: string = 'mesg from parent';
+
+  fromChild(eventdata: string) {
+    console.log('eventdata: ', eventdata);
+  }
 }
